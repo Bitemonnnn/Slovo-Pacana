@@ -1,0 +1,24 @@
+_G.BoxFarm = true
+
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+
+local TakeBoxPos = Vector3.new(-23.70, 4.36, -456.97)
+local DropBoxPos = Vector3.new(49.30, 3.40, -473.44)
+
+local delayTime = 0.6 
+
+task.spawn(function()
+    while _G.BoxFarm do
+        if hrp and player.Character then
+            hrp.CFrame = CFrame.new(TakeBoxPos)
+            task.wait(delayTime)
+            
+            hrp.CFrame = CFrame.new(DropBoxPos)
+            task.wait(delayTime)
+        else
+            break
+        end
+    end
+end)
